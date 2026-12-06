@@ -11,16 +11,21 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 
 export default function Preferences() {
-  const [preferences, setPreferences] = useState({
+  const [preferences, setPreferences] = useState(() => {
+    const defaults = {
     matchaType: "",
     sweetness: [50],
     priceRange: "",
     atmosphere: [] as string[],
     experience: "",
     notes: ""
+    };
+    try {
+      return { ...defaults, ...JSON.parse(localStorage.getItem("mm_prefs") || "{}") } as typeof defaults;
+    } catch {
+      return defaults;
+    }
   });
-  
-  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -33,33 +38,10 @@ export default function Preferences() {
     }));
   };
 
-  const handleSavePreferences = async () => {
-    setIsLoading(true);
-    
-    // TODO: Save to Supabase database
-    // const { data, error } = await supabase
-    //   .from('user_preferences')
-    //   .insert([
-    //     {
-    //       user_id: user.id,
-    //       matcha_type: preferences.matchaType,
-    //       sweetness_level: preferences.sweetness[0],
-    //       price_range: preferences.priceRange,
-    //       preferred_atmosphere: preferences.atmosphere,
-    //       experience_level: preferences.experience,
-    //       notes: preferences.notes
-    //     }
-    //   ]);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      toast({
-        title: "Preferences saved! 🌿",
-        description: "We'll find the perfect matcha spots for you",
-      });
-      navigate("/");
-    }, 1000);
+  const handleSavePreferences = () => {
+    localStorage.setItem("mm_prefs", JSON.stringify(preferences));
+    toast({ title: "Preferences saved" });
+    navigate("/home");
   };
 
   const canProceed = preferences.matchaType && preferences.priceRange && preferences.experience;
@@ -242,10 +224,10 @@ export default function Preferences() {
           </Button>
           <Button
             onClick={handleSavePreferences}
-            disabled={!canProceed || isLoading}
+            disabled={!canProceed}
             className="bg-matcha-600 hover:bg-matcha-700 text-white px-8"
           >
-            {isLoading ? "Saving..." : "Save Preferences & Find Spots 🍃"}
+            Save Preferences & Find Spots 🍃
           </Button>
         </div>
       </div>

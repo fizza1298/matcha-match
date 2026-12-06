@@ -1,51 +1,30 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { Review, ReviewsData, mockReviews } from '@/data/reviews';
 
 const STORAGE_KEY = 'mm_reviews';
 
-export const useReviews = () => {
-  const [reviews, setReviews] = useState<ReviewsData>({});
-
-  // Load reviews from localStorage on mount
-  useEffect(() => {
+function readReviews(): ReviewsData {
+  try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        // Convert date strings back to Date objects
-        const parsedWithDates = Object.keys(parsed).reduce((acc, placeId) => {
-          acc[placeId] = parsed[placeId].map((review: any) => ({
-            ...review,
-            date: new Date(review.date)
-          }));
-        }, {} as ReviewsData);
-        setReviews(parsedWithDates);
-      } catch (error) {
-        console.error('Failed to parse stored reviews:', error);
-        setReviews(mockReviews);
-      }
-    } else {
-      setReviews(mockReviews);
-    }
-  }, []);
+    if (!stored) return mockReviews;
+    const parsed: ReviewsData = JSON.parse(stored);
+    return Object.fromEntries(Object.entries(parsed).map(([placeId, entries]) => [
+      placeId, entries.map((review) => ({ ...review, date: new Date(review.date) })),
+    ]));
+  } catch {
+    return mockReviews;
+  }
+}
 
-  // Save reviews to localStorage whenever they change
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
-  }, [reviews]);
+export const useReviews = () => {
+  const [reviews, setReviews] = useState(readReviews);
 
-  // Add a new review
-  const addReview = useCallback((placeId: string, review: Omit<Review, 'id' | 'date'>) => {
-    const newReview: Review = {
-      ...review,
-      id: crypto.randomUUID(),
-      date: new Date()
-    };
-
-    setReviews(prev => ({
-      ...prev,
-      [placeId]: [...(prev[placeId] || []), newReview]
-    }));
+  const addReview = useCallback((placeId: string, review: Omit<Review, 'id' | 'date' | 'placeId'>) => {
+    const current = readReviews();
+    const newReview = { ...review, placeId, id: crypto.randomUUID(), date: new Date() };
+    const next = { ...current, [placeId]: [...(current[placeId] || []), newReview] };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setReviews(next);
   }, []);
 
   // Get reviews for a specific place

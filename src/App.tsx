@@ -10,7 +10,7 @@ import NotFound from "./pages/NotFound";
 import AIFinder from "./pages/AIFinder";
 import CalendarPage from "./pages/Calendar";
 import MapPage from "./pages/MapPage";
-import Discover from "./pages/Discover";
+import ChatWidget from "./components/ChatWidget";
 import Favorites from "./pages/Favorites";
 
 // NEW (from your friend)
@@ -28,7 +28,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<AIFinder />} />
           <Route path="/home" element={<Index />} />
-          <Route path="/discover" element={<Discover />} />
+          <Route path="/discover" element={<Index />} />
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/favorites" element={<Favorites />} />
@@ -39,6 +39,7 @@ const App = () => (
 
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <ChatWidget />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

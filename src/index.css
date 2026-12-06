@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Sour+Gummy:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
 @tailwind base;
@@ -14,10 +13,10 @@
   :root {
     /* ===== MASTER COLOR PALETTE ===== */
     /* EDIT COLORS HERE - ONLY PLACE YOU NEED TO CHANGE! */
-    --MASTER-website: 120 25% 58%;    /* #6FAE74 - Website background */
-    --MASTER-header: 120 30% 78%;     /* #BEDAC0 - Header */
-    --MASTER-cards: 120 25% 35%;      /* #405842 - Cards, popovers */
-    --MASTER-text: 90 10% 20%;        /* #2A2A2A - Primary text */
+    --MASTER-website: 72 32% 96%;    /* #6FAE74 - Website background */
+    --MASTER-header: 97 31% 85%;     /* #BEDAC0 - Header */
+    --MASTER-cards: 60 32% 99%;      /* #405842 - Cards, popovers */
+    --MASTER-text: 143 23% 19%;        /* #2A2A2A - Primary text */
     --MASTER-accent: 120 40% 90%;     /* #E5F0E6 - Additional accents */
 
     /* ===== SEMANTIC COLOR MAPPING ===== */
@@ -33,12 +32,12 @@
     --secondary: var(--MASTER-website);            /* Secondary elements */
     --secondary-foreground: var(--MASTER-text);    /* Secondary text */
     --muted: var(--MASTER-website);                /* Muted backgrounds */
-    --muted-foreground: 90 10% 40%;               /* #666666 - Muted text */
+    --muted-foreground: 143 14% 36%;               /* #666666 - Muted text */
     --accent: var(--MASTER-accent);                /* Accent elements */
     --accent-foreground: var(--MASTER-text);       /* Accent text */
     --destructive: 0 84% 60%;                      /* Error/delete red */
     --destructive-foreground: 0 0% 100%;          /* White text on red */
-    --border: 120 25% 60%;                         /* #7AA87D - Borders */
+    --border: 110 18% 76%;                         /* #7AA87D - Borders */
     --input: var(--MASTER-cards);                  /* Input backgrounds */
     --ring: var(--MASTER-accent);                  /* Focus rings */
     --radius: 0.5rem;

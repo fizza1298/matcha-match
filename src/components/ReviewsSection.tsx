@@ -57,7 +57,7 @@ export default function ReviewsSection({ place }: ReviewsSectionProps) {
               e.stopPropagation();
               toggleForm();
             }}
-            className="h-8 px-3 text-xs bg-background/80 hover:bg-background border-appprimary/30 hover:border-appprimary text-white"
+            className="h-8 px-3 text-xs bg-background/80 hover:bg-background border-appprimary/30 hover:border-appprimary text-foreground"
           >
             {showForm ? <Minus className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
             {showForm ? "Hide" : "Review"}
@@ -71,7 +71,7 @@ export default function ReviewsSection({ place }: ReviewsSectionProps) {
                 e.stopPropagation();
                 toggleReviews();
               }}
-              className="h-8 px-3 text-xs bg-background/80 hover:bg-background border-appprimary/30 hover:border-appprimary text-white"
+              className="h-8 px-3 text-xs bg-background/80 hover:bg-background border-appprimary/30 hover:border-appprimary text-foreground"
             >
               {showReviews ? <Minus className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
               {showReviews ? "Hide" : "Show"}

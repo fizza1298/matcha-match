@@ -1,174 +1,78 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { MapPin, MessageCircle, Star } from "lucide-react";
 import Header from "@/components/Header";
-import ChatWidget from "@/components/ChatWidget";
-import TopPlacesCarousel from "@/components/TopPlacesCarousel";
-import { MessageCircle, Sparkles } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { mockMatchaPlaces } from "@/data/mockMatcha";
+import hero from "@/assets/matcha_images/1.jpg";
+
+const featured = [...mockMatchaPlaces].sort((a, b) => b.rating - a.rating).slice(0, 3);
+const openGuide = () => window.dispatchEvent(new Event("openChatWidget"));
 
 export default function AIFinder() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const [demoOpen, setDemoOpen] = useState(false);
-  const [isVercel, setIsVercel] = useState(false);
-
-  // Check if chat should be opened from URL parameter
-  useEffect(() => {
-    const openChat = searchParams.get('openChat');
-    if (openChat === 'true') {
-      // Open the unified chat widget
-      const event = new CustomEvent('openChatWidget');
-      window.dispatchEvent(event);
-      // Remove the query parameter from URL without navigation
-      navigate('/', { replace: true });
-    }
-  }, [searchParams, navigate]);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-    const onVercel = window.location.hostname.includes("vercel.app");
-    setIsVercel(onVercel);
-    if (!onVercel) return;
-    const dismissed = sessionStorage.getItem("mm_demo_notice_dismissed");
-    if (!dismissed) setDemoOpen(true);
-  }, []);
-
-  const handleDemoClose = (open: boolean) => {
-    if (!open) {
-      sessionStorage.setItem("mm_demo_notice_dismissed", "true");
-      if (isVercel) {
-        setTimeout(() => {
-          window.dispatchEvent(new CustomEvent("openChatWidget"));
-        }, 150);
-      }
+    if (searchParams.get("openChat") === "true") {
+      openGuide();
+      setSearchParams({}, { replace: true });
     }
-    setDemoOpen(open);
-  };
+  }, [searchParams, setSearchParams]);
 
   return (
-    <div className="min-h-screen bg-transparent page-gradient">
+    <div className="min-h-screen bg-[#f7f8ef] text-[#253b2d]">
       <Header />
-      <Dialog open={demoOpen} onOpenChange={handleDemoClose}>
-        <DialogContent className="z-[60]">
-          <DialogHeader>
-            <DialogTitle>Live Demo Notice</DialogTitle>
-            <DialogDescription>
-              The Vercel site is a frontend UI/UX showcase. Due to Google Cloud
-              Platform billing restrictions and the Ollama LLM running locally,
-              the full AI-powered backend and Google Maps integrations run in a
-              local development environment.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <a
-              className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90"
-              href="https://www.youtube.com/watch?v=p_Va9aGfPpY"
-              onClick={() => handleDemoClose(false)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Watch the Full Demo
-            </a>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-      <div className="w-full px-4 py-8">
+      <main className="mx-auto max-w-7xl px-5 pb-20 pt-7 sm:px-8 sm:pt-10">
+        <section className="grid overflow-hidden rounded-[2rem] bg-[#dce9ce] lg:grid-cols-[1.05fr_1fr]">
+          <div className="flex flex-col justify-center p-7 sm:p-12 lg:p-16">
+            <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#365942]">
+              <MapPin size={16} /> Sydney café guide
+            </p>
+            <h1 className="font-cute text-5xl font-semibold leading-[0.99] tracking-tight sm:text-7xl">
+              Find your <span className="text-[#44744d]">matcha match.</span>
+            </h1>
+            <p className="mt-5 max-w-sm text-lg leading-relaxed text-[#3e5745]">
+              Somewhere quiet to sip, a sweet treat with friends, or your next go-to latte. Find a spot that fits your mood.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/home" className="rounded-full bg-[#284b34] px-6 py-3 font-semibold text-white hover:bg-[#396245]">
+                Explore cafés
+              </Link>
+              <button type="button" onClick={openGuide} className="inline-flex items-center gap-2 rounded-full border border-[#66866d] px-5 py-3 font-semibold hover:bg-white/40">
+                <MessageCircle size={18} /> Ask the guide
+              </button>
+            </div>
+          </div>
+          <img src={hero} alt="A cup of matcha" className="h-64 w-full object-cover sm:h-80 lg:h-full lg:min-h-[28rem]" />
+        </section>
 
-        
-        {/* Main Content - Centered */}
-        <div className="text-center space-y-8 max-w-4xl mx-auto">
-          {/* Hero Section */}
-          <div className="bg-appprimary rounded-3xl shadow-xl p-8">
-            <div className="mb-6">
-              <div className="inline-flex items-center space-x-2 bg-appbg text-foreground px-4 py-2 rounded-full mb-4">
-                <Sparkles className="w-4 h-4" />
-                <span className="text-sm font-medium">AI-Powered Matching</span>
-              </div>
+        <section aria-labelledby="featured" className="mt-10 sm:mt-14">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="featured" className="font-cute text-3xl font-semibold sm:text-4xl">Top-rated spots</h2>
+              <p className="mt-1 text-[#506757]">Sample cafés and ratings for the portfolio demo.</p>
             </div>
-            <h2 className="text-4xl font-extrabold text-foreground mb-4 tracking-wide">
-              Your Matcha Match is Here!
-            </h2>
-            <p className="text-foreground/90 text-lg mb-6">
-              Discover the perfect matcha café that matches your vibe and preferences
-            </p>
-            <button
-              onClick={() => navigate("/home")}
-              className="bg-appbg hover:bg-appprimary transition text-foreground font-bold py-3 px-8 rounded-full shadow-lg"
-            >
-              View All Matcha Spots
-            </button>
+            <Link to="/map" className="inline-flex items-center gap-2 font-semibold text-[#365942] hover:underline">
+              <MapPin size={18} /> View map
+            </Link>
           </div>
-        </div>
-        
-        {/* Top Places Carousel - Full Width */}
-        <div className="w-full mt-8">
-          <h3 className="text-2xl font-bold text-foreground mb-6 text-center">Top Rated Places</h3>
-          <TopPlacesCarousel />
-        </div>
-        
-        {/* Features - Centered */}
-        <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto mt-8">
-          <div className="bg-appprimary/90 backdrop-blur-sm rounded-2xl p-6 border border-appbg">
-            <div className="flex items-center space-x-3 mb-3">
-              <div className="p-2 bg-appbg rounded-full">
-                <MessageCircle className="w-5 h-5 text-foreground" />
-              </div>
-              <h3 className="font-semibold text-foreground">AI Chat Guide</h3>
-            </div>
-            <p className="text-foreground/80 text-sm">
-              Tell our AI what you're looking for and get personalized recommendations
-            </p>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {featured.map((place) => (
+              <Link key={place.id} to={`/home?q=${encodeURIComponent(place.name)}`} className="group overflow-hidden rounded-3xl border border-[#dce5d6] bg-white hover:border-[#729580]">
+                <img src={place.image} alt="" loading="lazy" className="h-48 w-full object-cover" />
+                <div className="flex items-start justify-between gap-2 p-5">
+                  <div>
+                    <h3 className="font-cute text-xl font-semibold group-hover:underline">{place.name}</h3>
+                    <p className="mt-1 text-sm text-[#506757]">{place.tags[0]} · {place.priceRange}</p>
+                  </div>
+                  <span className="flex items-center gap-1 rounded-full bg-[#ecf2e4] px-2.5 py-1 text-sm font-semibold">
+                    <Star className="size-3.5 fill-current" /> {place.rating.toFixed(1)}
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
-          <div className="bg-appprimary/90 backdrop-blur-sm rounded-2xl p-6 border border-appbg">
-            <div className="flex items-center space-x-3 mb-3">
-              <div className="p-2 bg-appbg rounded-full">
-                <Sparkles className="w-5 h-5 text-foreground" />
-              </div>
-              <h3 className="font-semibold text-foreground">Sentiment Analysis</h3>
-            </div>
-            <p className="text-foreground/80 text-sm">
-              Our AI understands your mood and finds cafés that match your vibe
-            </p>
-          </div>
-        </div>
-        
-        {/* How It Works - Centered */}
-        <div className="bg-appprimary/90 backdrop-blur-sm rounded-2xl p-6 border border-appbg max-w-4xl mx-auto mt-8">
-          <h3 className="text-xl font-semibold text-foreground mb-4">How It Works</h3>
-          <div className="space-y-3">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-appbg rounded-full flex items-center justify-center text-foreground font-bold text-sm">1</div>
-              <span className="text-foreground">Tell our AI what you're looking for</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-appbg rounded-full flex items-center justify-center text-foreground font-bold text-sm">2</div>
-              <span className="text-foreground">AI analyzes your mood and preferences</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-appbg rounded-full flex items-center justify-center text-foreground font-bold text-sm">3</div>
-              <span className="text-foreground">Get personalized café recommendations</span>
-            </div>
-          </div>
-        </div>
-        
-        {/* Footer */}
-        <div className="mt-12 text-center max-w-4xl mx-auto">
-          <p className="text-appbg font-light text-sm">
-            Powered by your vibe & a sprinkle of AI magic ✨
-          </p>
-          <p className="text-appprimary text-xs mt-2">
-            OpenxAI Global AI Accelerator 2025 Hackathon Submission
-          </p>
-        </div>
-      </div>
-      {/* Chat Widget - Fixed at bottom-right corner */}
-      <ChatWidget />
+        </section>
+      </main>
     </div>
   );
 }
