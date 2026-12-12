@@ -1,6 +1,6 @@
 # Matcha Match
 
-[Try the Sydney café demo](https://matcha-match-eight.vercel.app/). Browse sample cafés, explore a schematic map, and ask the guide for recommendations. Favorites, reviews, calendar entries and taste preferences are stored in the browser. The public build uses the bundled catalogue and rule-based recommendations without API credentials or a Django server.
+[Try the Sydney café demo](https://matcha-match-eight.vercel.app/). Browse sample cafés, explore an interactive Sydney street map powered by Leaflet and OpenStreetMap, and ask the guide for recommendations. Favorites, reviews, calendar entries and taste preferences are stored in the browser. The public build uses the bundled catalogue and rule-based recommendations without API credentials or a Django server.
 
 ## Run locally
 
