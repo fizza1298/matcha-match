@@ -178,5 +178,95 @@
       "reservation-only"
     ],
     "heartsCount": 71
+  },
+  {
+    "id": "oh-matcha-regent",
+    "name": "Oh! Matcha by Chanoma",
+    "address": "Shop 11, 501 George St, Sydney NSW 2000",
+    "rating": 0,
+    "priceRange": "$$",
+    "distance": 0.5,
+    "matchScore": 85,
+    "lat": -33.874707,
+    "lng": 151.2058809,
+    "imageId": "2",
+    "tags": [
+      "matcha",
+      "soft serve",
+      "desserts"
+    ],
+    "website": "https://www.ohmatcha.com.au/regentplacemenu"
+  },
+  {
+    "id": "edition-darling-square",
+    "name": "Edition Roasters – Darling Square",
+    "address": "60 Darling Dr, Haymarket NSW 2000",
+    "rating": 0,
+    "priceRange": "$$",
+    "distance": 0.9,
+    "matchScore": 85,
+    "lat": -33.8797552,
+    "lng": 151.2014308,
+    "imageId": "5",
+    "tags": [
+      "matcha",
+      "brunch",
+      "specialty coffee"
+    ],
+    "website": "https://editionroasters.com/stores/"
+  },
+  {
+    "id": "kahii-kent-st",
+    "name": "Kahii",
+    "address": "364 Kent St, Sydney NSW 2000",
+    "rating": 0,
+    "priceRange": "$$",
+    "distance": 0.3,
+    "matchScore": 85,
+    "lat": -33.8705688,
+    "lng": 151.2049538,
+    "imageId": "4",
+    "tags": [
+      "matcha latte",
+      "Japanese kissaten",
+      "specialty coffee"
+    ],
+    "website": "https://www.kahii.com.au/kissaten"
+  },
+  {
+    "id": "juan-bowl-tea",
+    "name": "Juan Bowl & Tea",
+    "address": "94A Pitt St, Redfern NSW 2016",
+    "rating": 0,
+    "priceRange": "$$",
+    "distance": 1.9,
+    "matchScore": 85,
+    "lat": -33.8951618,
+    "lng": 151.2034569,
+    "imageId": "7",
+    "tags": [
+      "matcha",
+      "Japanese tea",
+      "desserts"
+    ],
+    "website": "https://juanbowlandtea.com.au/"
+  },
+  {
+    "id": "pina-potts-point",
+    "name": "Piña",
+    "address": "4/29 Orwell St, Potts Point NSW 2011",
+    "rating": 0,
+    "priceRange": "$$",
+    "distance": 0.9,
+    "matchScore": 85,
+    "lat": -33.8719678,
+    "lng": 151.22369,
+    "imageId": "9",
+    "tags": [
+      "matcha",
+      "brunch",
+      "specialty coffee"
+    ],
+    "website": "https://order.pinapottspoint.com.au/"
   }
 ]

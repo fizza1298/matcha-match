@@ -20,6 +20,7 @@ export interface MatchaPlace {
   lat: number;
   lng: number;
   image: string;
+  website?: string;
   tags: string[];
   heartsCount?: number; // NEW: Number of hearts for this place
   isHearted?: boolean; // NEW: Whether current user has hearted this place

@@ -103,7 +103,7 @@ export default function MapView({ places = mockMatchaPlaces }: { places?: Matcha
           </label>
           <a className="text-sm text-muted-foreground underline" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue</a>
         </div>
-        <p className="mt-2 text-sm text-muted-foreground">Café pins are sample locations for the demo.</p>
+        <p className="mt-2 text-sm text-muted-foreground">The map includes real Sydney cafés and sample listings.</p>
       </div>
       {selected && <PlaceCard key={selected.id} place={selected} />}
     </section>

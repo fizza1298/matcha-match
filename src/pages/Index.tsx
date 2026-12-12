@@ -36,7 +36,7 @@ export default function Index() {
       <Header />
       <main className="mx-auto max-w-7xl px-5 py-9 sm:px-8">
         <h1 className="font-cute text-5xl font-semibold">Discover Sydney</h1>
-        <p className="mt-2 text-muted-foreground">Browse sample cafés, compare match scores and save your favorites.</p>
+        <p className="mt-2 text-muted-foreground">Browse Sydney cafés and sample listings, compare match scores and save your favorites.</p>
         <div className="my-6 flex flex-wrap items-center gap-3">
           <label className="flex w-full max-w-sm items-center gap-2 rounded-full border bg-card px-4 py-3">
             <Search size={18} aria-hidden="true" />

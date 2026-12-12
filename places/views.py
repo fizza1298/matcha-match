@@ -1,13 +1,14 @@
-import json
 from math import asin, cos, radians, sin, sqrt
-from pathlib import Path
 
-from django.http import JsonResponse
+from django.http import FileResponse, Http404, JsonResponse
+from django.urls import reverse
 from django.views import View
+from django.views.decorators.http import require_safe
+
+from .catalogue import CAFES, IMAGE_DIR, IMAGE_IDS
+from .models import Place
 
 SYDNEY = (-33.8688, 151.2093)
-CATALOGUE_PATH = Path(__file__).resolve().parent.parent / "src" / "data" / "sydneyCafes.json"
-CAFES = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
 
 def coordinates(lat=None, lng=None):
@@ -31,7 +32,13 @@ def distance_miles(origin, destination):
 
 def list_cafes(origin=SYDNEY, *, budget=None, vibe=None):
     results = []
+    stored = Place.objects.in_bulk([cafe["id"] for cafe in CAFES], field_name="catalogue_id")
     for cafe in CAFES:
+        place = stored.get(cafe["id"])
+        lat = place.latitude if place else cafe["lat"]
+        lng = place.longitude if place else cafe["lng"]
+        image = place.image_id if place else cafe["imageId"]
+        website = place.website if place else cafe.get("website")
         price = len(cafe["priceRange"])
         tags = " ".join(cafe["tags"])
         score = cafe["matchScore"]
@@ -42,18 +49,19 @@ def list_cafes(origin=SYDNEY, *, budget=None, vibe=None):
         results.append({
             "id": cafe["id"],
             "place_id": cafe["id"],
-            "name": cafe["name"],
-            "lat": cafe["lat"],
-            "lng": cafe["lng"],
-            "vicinity": cafe["address"],
-            "rating": cafe["rating"],
+            "name": place.name if place else cafe["name"],
+            "lat": lat,
+            "lng": lng,
+            "vicinity": place.address if place else cafe["address"],
+            "rating": place.rating if place else cafe["rating"],
             "price_range": cafe["priceRange"],
             "price_level": price,
-            "distance": distance_miles(origin, (cafe["lat"], cafe["lng"])),
+            "distance": distance_miles(origin, (lat, lng)),
             "match_score": min(score, 100),
             "tags": cafe["tags"],
-            "photos": [],
-            "source": "demo",
+            "photos": [reverse("cafe-image", args=[image])] if image in IMAGE_IDS else [],
+            "website": website,
+            "source": "directory" if website else "demo",
         })
     return sorted(results, key=lambda cafe: (-cafe["match_score"], cafe["distance"]))
 
@@ -69,3 +77,12 @@ class PlacesView(View):
             budget=request.GET.get("budget"),
             vibe=request.GET.get("vibe"),
         ), safe=False)
+
+
+@require_safe
+def cafe_image(request, image_id):
+    if image_id not in IMAGE_IDS:
+        raise Http404
+    response = FileResponse((IMAGE_DIR / f"{image_id}.jpg").open("rb"), content_type="image/jpeg")
+    response["Cache-Control"] = "public, max-age=3600"
+    return response

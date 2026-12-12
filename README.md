@@ -1,6 +1,6 @@
 # Matcha Match
 
-[Try the Sydney café demo](https://matcha-match-eight.vercel.app/). Browse sample cafés, explore an interactive Sydney street map powered by Leaflet and OpenStreetMap, and ask the guide for recommendations. Favorites, reviews, calendar entries and taste preferences are stored in the browser. The public build uses the bundled catalogue and rule-based recommendations without API credentials or a Django server.
+[Try the Sydney café demo](https://matcha-match-eight.vercel.app/). Browse verified Sydney cafés and sample listings, explore an interactive Sydney street map powered by Leaflet and OpenStreetMap, and ask the guide for recommendations. Favorites, reviews, calendar entries and taste preferences are stored in the browser. The public build uses the bundled catalogue and rule-based recommendations without API credentials or a Django server.
 
 ## Run locally
 
@@ -16,10 +16,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py seed_cafes
 python manage.py runserver
 ```
 
-Django serves the same demo catalogue at `GET /api/places/` and stores guide conversations from `POST /api/ai/chat/`. Set `OLLAMA_ENABLED=true` to try the optional local Ollama path. By default the guide uses rule-based matching. Set `DJANGO_DEBUG=true` for local Django development if needed. Hosted Django instances need `DJANGO_SECRET_KEY`, a space-separated `DJANGO_ALLOWED_HOSTS`, and explicit `DJANGO_CORS_ALLOWED_ORIGINS` if accessed cross-origin.
+The seed command imports the shared café catalogue and image references into SQLite. Django serves the catalogue at `GET /api/places/` and stores guide conversations from `POST /api/ai/chat/`. Set `OLLAMA_ENABLED=true` to try the optional local Ollama path. By default the guide uses rule-based matching. Set `DJANGO_DEBUG=true` for local Django development if needed. Hosted Django instances need `DJANGO_SECRET_KEY`, a space-separated `DJANGO_ALLOWED_HOSTS`, and explicit `DJANGO_CORS_ALLOWED_ORIGINS` if accessed cross-origin.
 
 ## Deploy
 

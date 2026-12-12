@@ -3,6 +3,9 @@ from django.db import models
 class Place(models.Model):
     """Model for storing matcha café information"""
     
+    catalogue_id = models.SlugField(max_length=100, unique=True, null=True, blank=True)
+    image_id = models.CharField(max_length=20, blank=True)
+
     # Basic information
     name = models.CharField(max_length=200)
     address = models.CharField(max_length=500)
